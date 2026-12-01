@@ -12,7 +12,7 @@ $config = configuracao_app();
 $urlEstufa = rtrim((string) ($config['estufa_url'] ?? ''), '/');
 $segredo = (string) ($config['estufa_sso_segredo'] ?? '');
 
-if ((!str_starts_with($urlEstufa, 'https://') && !str_starts_with($urlEstufa, 'http://')) || strlen($segredo) < 32) {
+if (!str_starts_with($urlEstufa, 'https://') || strlen($segredo) < 32) {
     error_log('Relatórios: estufa_url ou estufa_sso_segredo não configurados no config.php.');
     http_response_code(503);
     exit('Os relatórios estão indisponíveis no momento.');
